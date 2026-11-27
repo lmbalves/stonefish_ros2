@@ -1,5 +1,7 @@
 ### stonefish_ros2 package for ROS
 
+> **Fork note (`lyrical` branch, 1.6.1):** upstream stonefish_ros2 1.6 ([patrykcieslak/stonefish_ros2](https://github.com/patrykcieslak/stonefish_ros2), tag `v1.6`) plus: a compile fix for the event camera publisher (`rclcpp::Time` + `Duration`), the `libpcl-all-dev` rosdep key instead of the unresolvable `pcl`, and a port to ROS 2 Lyrical (`ament_target_dependencies`, removed in Lyrical, replaced by `target_link_libraries`; `rclcpp::get_logging_directory()` renamed to `rclcpp::get_log_directory()`). Pair it with the `lyrical` branch of [lmbalves/stonefish](https://github.com/lmbalves/stonefish) (1.6.1). Tested on Ubuntu 26.04 + ROS 2 Lyrical.
+
 This package delivers a ROS2 interface for the _Stonefish_ library. It also includes a standard simulator node, which loads the simulation scenario from a scenario description file (XML). The included parser extends the standard functionality of the _Stonefish_ library to enable search for files, resolution of parameters as well as a complete message interface. 
 
 ### Installation

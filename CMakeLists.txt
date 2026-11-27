@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(stonefish_ros2 VERSION 1.6.0)
+project(stonefish_ros2 VERSION 1.6.1)
 
 if(POLICY CMP0074)
   cmake_policy(SET CMP0074 NEW)
@@ -29,7 +29,7 @@ find_package(pcl_conversions REQUIRED)
 find_package(image_transport REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
-find_package(Stonefish REQUIRED 1.6.0)
+find_package(Stonefish REQUIRED 1.6.1)
 
 # messages
 rosidl_generate_interfaces(${PROJECT_NAME}
@@ -61,25 +61,28 @@ add_library(stonefish_ros2_interface SHARED
   src/${PROJECT_NAME}/ROS2Interface.cpp
 )
 target_link_libraries(stonefish_ros2_interface PUBLIC Stonefish::Stonefish "${cpp_typesupport_target}")
-target_include_directories(stonefish_ros2_interface PUBLIC
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<INSTALL_INTERFACE:include>)
-target_include_directories(stonefish_ros2_interface SYSTEM PRIVATE ${PCL_INCLUDE_DIRS})
-target_compile_options(stonefish_ros2_interface PRIVATE ${PCL_DEFINITIONS})
-target_link_libraries(stonefish_ros2_interface PRIVATE ${PCL_LIBRARIES})
-ament_target_dependencies(stonefish_ros2_interface PUBLIC
- rclcpp 
- ament_index_cpp 
- std_srvs
- geometry_msgs
- nav_msgs
- visualization_msgs
- sensor_msgs
- pcl_conversions
- image_transport
- tf2
- tf2_ros
+target_include_directories(stonefish_ros2_interface
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>)
+target_link_libraries(stonefish_ros2_interface
+  PUBLIC
+    rclcpp::rclcpp
+    ament_index_cpp::ament_index_cpp
+    ${std_srvs_TARGETS}
+    ${geometry_msgs_TARGETS}
+    ${nav_msgs_TARGETS}
+    ${visualization_msgs_TARGETS}
+    ${sensor_msgs_TARGETS}
+    pcl_conversions::pcl_conversions
+    image_transport::image_transport
+    tf2::tf2
+    tf2_ros::tf2_ros
+  PRIVATE
+    ${PCL_LIBRARIES}
 )
+target_include_directories(stonefish_ros2_interface SYSTEM PUBLIC ${PCL_INCLUDE_DIRS})
+target_compile_definitions(stonefish_ros2_interface PUBLIC ${PCL_DEFINITIONS})
 ament_export_targets(stonefish_ros2_interface_export HAS_LIBRARY_TARGET)
 ament_export_libraries(stonefish_ros2_interface)
 ament_export_include_directories(include)
@@ -102,11 +105,11 @@ ament_export_dependencies(
 # define exacutables
 add_executable(stonefish_simulator src/stonefish_simulator.cpp)
 target_link_libraries(stonefish_simulator stonefish_ros2_interface)
-ament_target_dependencies(stonefish_simulator rclcpp)
+target_link_libraries(stonefish_simulator rclcpp::rclcpp)
 
 add_executable(stonefish_simulator_nogpu src/stonefish_simulator_nogpu.cpp)
 target_link_libraries(stonefish_simulator_nogpu stonefish_ros2_interface)
-ament_target_dependencies(stonefish_simulator_nogpu rclcpp)
+target_link_libraries(stonefish_simulator_nogpu rclcpp::rclcpp)
 
 # installation
 install(
